@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@theme {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+  --font-serif: "Noto Serif SC", "Georgia", "Times New Roman", serif;
+  
+  --color-brand-paper: #FDFBF7;
+  --color-brand-bg: #F7F3ED;
+  --color-brand-ink: #2C2C2C;
+  --color-brand-accent: #FE2C55; /* Xiaohongshu Red */
+  --color-brand-secondary: #E8E2D6;
+  --color-brand-highlight: #D4A373;
+  --color-brand-muted: #999999;
+}
+
+@layer base {
+  body {
+    @apply text-brand-ink font-sans antialiased overflow-x-hidden;
+    /* Gentle Pink Gradient */
+    background: linear-gradient(135deg, #FFF0F5 0%, #FFF5EB 100%);
+    background-attachment: fixed;
+    color: #333333;
+  }
+}
+
+@layer components {
+  .xhs-card {
+    @apply bg-white/95 rounded-[32px] shadow-[0_30px_70px_rgba(0,0,0,0.08)] border border-white/80 backdrop-blur-3xl transition-all duration-500;
+  }
+  
+  .jelly-bubble {
+    @apply px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-500 border-2 shadow-sm active:scale-95 cursor-pointer flex items-center gap-2;
+  }
+
+  .btn-primary {
+    @apply px-10 py-4 bg-brand-accent text-white rounded-full font-bold shadow-lg shadow-brand-accent/30 transition-all hover:scale-105 active:scale-95 hover:shadow-brand-accent/50;
+  }
+
+  .btn-outline {
+    @apply px-8 py-3 bg-white/40 border border-brand-accent text-brand-accent rounded-full font-bold transition-all hover:bg-brand-accent/10 active:scale-95 backdrop-blur-sm shadow-sm;
+  }
+}
+
+/* Watermark Stamp Style */
+.illustrative-stamp {
+  @apply opacity-[0.14] pointer-events-none select-none grayscale-[20%] mix-blend-multiply;
+}
+
+/* Blogger Handwriting/Artistic vibe */
+.handwriting-font {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* Silk Reflection Effect */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.silk-reflection {
+  position: relative;
+  overflow: hidden;
+}
+.silk-reflection::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 55%
+  );
+  transform: rotate(30deg);
+  animation: silk-shine 5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes silk-shine {
+  0% { transform: translate(-10%, -10%) rotate(30deg); }
+  100% { transform: translate(10%, 10%) rotate(30deg); }
+}
+
+.neon-glow {
+  filter: drop-shadow(0 0 10px rgba(254, 44, 85, 0.5));
+}
+
+.pixel-bg {
+  background-image: radial-gradient(rgba(0,0,0,0.03) 1.5px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.paper-texture {
+  position: relative;
+}
+.paper-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+}
+
+.geometric-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(30deg, #FFF0F5 12%, transparent 12.5%, transparent 87%, #FFF0F5 87.5%, #FFF0F5),
+    linear-gradient(150deg, #FFF0F5 12%, transparent 12.5%, transparent 87%, #FFF0F5 87.5%, #FFF0F5),
+    linear-gradient(30deg, #FFF0F5 12%, transparent 12.5%, transparent 87%, #FFF0F5 87.5%, #FFF0F5),
+    linear-gradient(150deg, #FFF0F5 12%, transparent 12.5%, transparent 87%, #FFF0F5 87.5%, #FFF0F5),
+    linear-gradient(60deg, #FFF5E6 25%, transparent 25.5%, transparent 75%, #FFF5E6 75.5%, #FFF5E6),
+    linear-gradient(60deg, #FFF5E6 25%, transparent 25.5%, transparent 75%, #FFF5E6 75.5%, #FFF5E6);
+  background-size: 80px 140px;
+  background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+  opacity: 0.2;
+}
+
